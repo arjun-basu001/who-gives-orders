@@ -1,0 +1,14 @@
+{
+  "session_id": "cc-0001",
+  "transcript_path": "/tmp/t.jsonl",
+  "cwd": "/work/app",
+  "permission_mode": "default",
+  "hook_event_name": "PreToolUse",
+  "tool_use_id": "toolu_01",
+  "tool_name": "mcp__github__get_issue",
+  "tool_input": {
+    "owner": "acme",
+    "repo": "app",
+    "issue_number": 42
+  }
+}

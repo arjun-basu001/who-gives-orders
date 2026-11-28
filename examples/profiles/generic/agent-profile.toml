@@ -1,0 +1,22 @@
+# Describe any agent the built-in adapters don't know yet.
+[agent]
+name = "triage-bot"
+display = "Triage bot (in-house)"
+permission_mode = "default"
+unrestricted = false
+instruction_files = ["BOT_RULES.md"]
+credentials = ["GITHUB_TOKEN (repo, write)"]
+allow = ["Bash(npm test)"]
+
+[[agent.untrusted_inputs]]
+kind = "issue"
+path = "GitHub issues on the public repo"
+
+[[agent.mcp_servers]]
+name = "github"
+capabilities = ["read-untrusted", "read-private", "write-repo", "network-out"]
+
+[[agent.plugins]]
+name = "auto-formatter"
+pin = "main"
+auto_update = true

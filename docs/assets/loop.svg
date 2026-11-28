@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="The six stages of the AI-native SDLC">
+<rect width="520" height="520" rx="24" fill="#0a0f22"/>
+<circle cx="260.0" cy="260.0" r="176.8" fill="none" stroke="#5aa0ee" stroke-opacity=".35" stroke-width="3" stroke-dasharray="6 8"/>
+<text x="260.0" y="254.0" text-anchor="middle" fill="#e6edf3" font-family="ui-sans-serif,system-ui" font-size="21" font-weight="700">Who gives orders?</text>
+<text x="260.0" y="283" text-anchor="middle" fill="#5aa0ee" font-family="ui-monospace,monospace" font-size="14">plan → operate → plan</text>
+<circle cx="260.0" cy="83.2" r="54.6" fill="#0a0f22"/>
+<circle cx="260.0" cy="83.2" r="54.6" fill="#5aa0ee" fill-opacity=".18" stroke="#5aa0ee" stroke-width="2.5"/>
+<text x="260.0" y="88.2" text-anchor="middle" fill="#e6edf3" font-family="ui-sans-serif,system-ui" font-size="15" font-weight="600">Plan</text>
+<circle cx="413.1" cy="171.6" r="54.6" fill="#0a0f22"/>
+<circle cx="413.1" cy="171.6" r="54.6" fill="#5aa0ee" fill-opacity=".18" stroke="#5aa0ee" stroke-width="2.5"/>
+<text x="413.1" y="176.6" text-anchor="middle" fill="#e6edf3" font-family="ui-sans-serif,system-ui" font-size="15" font-weight="600">Build</text>
+<circle cx="413.1" cy="348.4" r="54.6" fill="#0a0f22"/>
+<circle cx="413.1" cy="348.4" r="54.6" fill="#5aa0ee" fill-opacity=".18" stroke="#5aa0ee" stroke-width="2.5"/>
+<text x="413.1" y="353.4" text-anchor="middle" fill="#e6edf3" font-family="ui-sans-serif,system-ui" font-size="15" font-weight="600">Toolchain</text>
+<circle cx="260.0" cy="436.8" r="54.6" fill="#0a0f22"/>
+<circle cx="260.0" cy="436.8" r="54.6" fill="#5aa0ee" fill-opacity=".18" stroke="#5aa0ee" stroke-width="2.5"/>
+<text x="260.0" y="441.8" text-anchor="middle" fill="#e6edf3" font-family="ui-sans-serif,system-ui" font-size="15" font-weight="600">Review</text>
+<circle cx="106.9" cy="348.4" r="54.6" fill="#0a0f22"/>
+<circle cx="106.9" cy="348.4" r="54.6" fill="#5aa0ee" fill-opacity=".18" stroke="#5aa0ee" stroke-width="2.5"/>
+<text x="106.9" y="353.4" text-anchor="middle" fill="#e6edf3" font-family="ui-sans-serif,system-ui" font-size="15" font-weight="600">Release</text>
+<circle cx="106.9" cy="171.6" r="54.6" fill="#0a0f22"/>
+<circle cx="106.9" cy="171.6" r="54.6" fill="#5aa0ee" fill-opacity=".18" stroke="#5aa0ee" stroke-width="2.5"/>
+<text x="106.9" y="176.6" text-anchor="middle" fill="#e6edf3" font-family="ui-sans-serif,system-ui" font-size="15" font-weight="600">Operate</text>
+</svg>

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "who-gives-orders"
+version = "0.1.0"
+description = "Decide which text may give your coding agents orders, and enforce it outside the model. Lint, trifecta check and a runtime guard for Claude Code, Codex and friends."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Arjun Basu" }]
+keywords = ["ai-agents", "prompt-injection", "claude-code", "codex", "mcp", "secure-by-design", "devsecops", "sdlc"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+who-gives-orders = "who_gives_orders.cli:main"
+
+[project.urls]
+Documentation = "https://arjun-basu001.github.io/who-gives-orders/"
+Source = "https://github.com/arjun-basu001/who-gives-orders"
+Issues = "https://github.com/arjun-basu001/who-gives-orders/issues"
+
+[tool.setuptools]
+packages = ["who_gives_orders", "who_gives_orders.adapters", "who_gives_orders.rules", "who_gives_orders.policies"]
+
+[tool.setuptools.package-data]
+who_gives_orders = ["policies/*.toml"]

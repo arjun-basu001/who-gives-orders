@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests and doctests
+        run: python -m unittest discover -s tests -t .
+      - name: Demo smoke test
+        run: python -m who_gives_orders demo
+      - name: Bundled policy validates
+        run: python -m who_gives_orders policy check
+      - name: Installs as a package
+        run: |
+          python -m pip install --quiet .
+          who-gives-orders --version
+          who-gives-orders rules > /dev/null
+
+  dogfood:
+    name: Lint this repo with itself
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m who_gives_orders lint . --format md >> "$GITHUB_STEP_SUMMARY"
+      - run: python -m who_gives_orders lint . --fail-on warn
+
+  links:
+    name: Docs links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/check_links.py

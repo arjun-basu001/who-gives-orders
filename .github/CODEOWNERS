@@ -1,0 +1,10 @@
+# The files that decide what an agent may do get an owner's review. That's the whole point.
+*                                   @arjun-basu001
+/who_gives_orders/guard.py          @arjun-basu001
+/who_gives_orders/classify.py       @arjun-basu001
+/who_gives_orders/paths.py          @arjun-basu001
+/who_gives_orders/taint.py          @arjun-basu001
+/who_gives_orders/policies/         @arjun-basu001
+/CLAUDE.md                          @arjun-basu001
+/AGENTS.md                          @arjun-basu001
+/.github/                           @arjun-basu001

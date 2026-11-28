@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/arjun-basu001/who-gives-orders/security/advisories/new
+    about: Guard bypasses and ledger forgery go here, privately. See SECURITY.md.
+  - name: Read the docs first
+    url: https://arjun-basu001.github.io/who-gives-orders/
+    about: The limits page covers what this is not.

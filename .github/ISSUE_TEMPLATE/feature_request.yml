@@ -1,0 +1,24 @@
+name: New rule or adapter
+description: Propose a check, or support for another agent
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: incident
+    attributes:
+      label: What incident or attack motivates it?
+      description: Every rule here starts with one. A link to a write-up, advisory or paper.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should the tool flag or block?
+    validations:
+      required: true
+  - type: checkboxes
+    id: fit
+    attributes:
+      label: Fit with the project
+      options:
+        - label: It needs no runtime dependencies.
+        - label: It can be tested with an inert fixture.

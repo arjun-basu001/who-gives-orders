@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "who-gives-orders: decide which text may give your coding agents orders"
+type: software
+authors:
+  - family-names: "Basu"
+    given-names: "Arjun"
+repository-code: "https://github.com/arjun-basu001/who-gives-orders"
+url: "https://arjun-basu001.github.io/who-gives-orders/"
+license: MIT
+version: 0.1.0
+date-released: "2026-11-28"
+keywords:
+  - AI agents
+  - prompt injection
+  - secure by design
+  - software supply chain
+  - Model Context Protocol
+abstract: >-
+  A small, dependency-free toolkit that applies the parameterised-query idea to coding agents:
+  decide which text may instruct an agent, treat everything else as data, and enforce that
+  outside the model. It maps instruction sources, lints agent and CI configuration across the
+  SDLC, checks for the lethal trifecta, and runs as a pre-tool-use guard for Claude Code and Codex.

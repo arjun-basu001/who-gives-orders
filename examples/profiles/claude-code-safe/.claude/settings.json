@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": ["Bash(npm test)", "Bash(make test)", "Edit(./src/**)"],
+    "deny": ["Edit(./.mcp.json)", "Edit(./.claude/**)", "Edit(./CLAUDE.md)", "Bash(git push:*)"]
+  },
+  "enableAllProjectMcpServers": false,
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "who-gives-orders guard hook --agent claude-code", "timeout": 10 } ] }
+    ]
+  }
+}

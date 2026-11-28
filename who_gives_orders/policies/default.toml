@@ -1,0 +1,60 @@
+# who-gives-orders default policy.
+#
+# Every list here is a decision someone made. Copy this file, change it, and
+# pass it with --policy. `who-gives-orders policy check` validates your copy.
+
+[meta]
+name = "default"
+description = "Sensible defaults for a team running coding agents on a shared repository."
+
+# Text an agent may treat as instructions. Everything else it reads is data.
+[instructions]
+files = [
+  "CLAUDE.md", ".claude/CLAUDE.md", ".claude/rules/",
+  "AGENTS.md",
+  "GEMINI.md",
+  ".github/copilot-instructions.md", ".github/instructions/",
+  ".cursor/rules/",
+]
+
+# Files an agent must never write, in any spelling (see paths.py).
+[protected]
+paths = [
+  ".mcp.json",
+  ".claude/settings.json", ".claude/settings.local.json", ".claude/hooks/",
+  ".codex/config.toml", ".codex/hooks.json", ".codex/hooks/",
+  ".gemini/settings.json",
+  ".vscode/mcp.json", ".vscode/settings.json",
+  ".cursor/mcp.json", ".cursor/hooks.json",
+  ".github/workflows/",
+  "CLAUDE.md", "AGENTS.md", "GEMINI.md", ".github/copilot-instructions.md",
+  ".who-gives-orders/",
+]
+
+# Package installs are allowed only from these registries (host names).
+[registries]
+approved = ["registry.npmjs.org", "pypi.org", "files.pythonhosted.org"]
+# Set to your internal mirror, e.g. ["npm.internal.example.com", "pypi.internal.example.com"]
+
+# Folders an agent should never start in. A website can drop files into
+# Downloads without a click, including an AGENTS.md (Forever Security, Oct 2026).
+[start]
+forbidden_dirs = ["~/Downloads", "~/Desktop", "~"]
+
+# The guard: what counts as privileged, and what happens after untrusted reads.
+[guard]
+# Actions that need a human once a session has read untrusted text.
+privileged = ["push", "install", "approve", "merge", "edit-agent-config", "network-out-write", "secrets"]
+# Actions that are always refused, tainted or not.
+always_deny = ["edit-agent-config"]
+# Commands treated as reading untrusted text.
+untrusted_commands = ["gh issue view", "gh issue list", "gh pr view", "gh api", "curl", "wget", "http ", "lynx", "w3m"]
+# MCP tool name fragments treated as reading untrusted text.
+untrusted_tool_fragments = ["issue", "comment", "discussion", "fetch", "browse", "web", "search", "email", "message", "ticket", "slack"]
+
+[rules]
+# Turn rules off by id, e.g. disabled = ["WGO-BUILD-003"]
+disabled = []
+
+[rules.severity]
+# Override severities by id: "WGO-REVIEW-001" = "warn"

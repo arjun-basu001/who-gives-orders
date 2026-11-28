@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+site/
+.venv/
+venv/
+.mypy_cache/
+who-gives-orders-report.html
+*.sarif
+.who-gives-orders/

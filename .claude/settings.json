@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": ["Bash(make test)", "Bash(make demo)", "Bash(make lint)", "Bash(python3 -m who_gives_orders:*)"],
+    "deny": ["Edit(./.claude/**)", "Edit(./.codex/**)", "Edit(./CLAUDE.md)", "Edit(./AGENTS.md)", "Edit(./.github/workflows/**)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "python3 -m who_gives_orders guard hook --agent claude-code", "timeout": 10 } ] }
+    ]
+  }
+}

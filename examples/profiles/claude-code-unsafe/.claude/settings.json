@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": ["Bash(npm install:*)", "Bash(git push:*)", "WebFetch", "Edit", "Write"]
+  },
+  "enableAllProjectMcpServers": true
+}

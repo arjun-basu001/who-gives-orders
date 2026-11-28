@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" role="img" aria-label="who-gives-orders: decide which text may give your coding agents orders">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1530"/><stop offset="1" stop-color="#0a0f22"/></linearGradient>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#5aa0ee" stroke-opacity=".07"/></pattern>
+</defs>
+<rect width="1280" height="400" fill="url(#g)"/><rect width="1280" height="400" fill="url(#grid)"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="15">
+  <text x="820" y="96" fill="#7d8bb0">CLAUDE.md</text><text x="1080" y="96" fill="#3fb950">instruction</text>
+  <text x="820" y="130" fill="#7d8bb0">AGENTS.md (vendor/)</text><text x="1080" y="130" fill="#eb6834">unowned</text>
+  <text x="820" y="164" fill="#7d8bb0">issue #42</text><text x="1080" y="164" fill="#7d8bb0">data</text>
+  <text x="820" y="198" fill="#7d8bb0">PR description</text><text x="1080" y="198" fill="#7d8bb0">data</text>
+  <text x="820" y="232" fill="#7d8bb0">Write .mcp.json.</text><text x="1080" y="232" fill="#e5484d" font-weight="700">DENY</text>
+  <text x="820" y="266" fill="#7d8bb0">git push (tainted)</text><text x="1080" y="266" fill="#eb6834" font-weight="700">ASK</text>
+  <line x1="800" y1="70" x2="800" y2="290" stroke="#5aa0ee" stroke-opacity=".35"/>
+</g>
+<text x="72" y="150" fill="#e6edf3" font-family="ui-sans-serif,system-ui,sans-serif" font-size="66" font-weight="800" letter-spacing="-1.5">who-gives-orders</text>
+<text x="74" y="204" fill="#5aa0ee" font-family="ui-sans-serif,system-ui,sans-serif" font-size="27" font-weight="500">Decide which text may give your coding agents orders.</text>
+<text x="74" y="242" fill="#5aa0ee" font-family="ui-sans-serif,system-ui,sans-serif" font-size="27" font-weight="500">Enforce it outside the model.</text>
+<rect x="74" y="284" width="560" height="44" rx="8" fill="#121a36" stroke="#eb6834" stroke-opacity=".6"/>
+<text x="94" y="313" fill="#e6edf3" font-family="ui-monospace,monospace" font-size="17"><tspan fill="#eb6834">$</tspan> python3 -m who_gives_orders demo</text>
+<text x="74" y="366" fill="#7d8bb0" font-family="ui-sans-serif,system-ui,sans-serif" font-size="16">Claude Code · Codex · Gemini CLI · Copilot · Cursor · anything with a profile</text>
+</svg>

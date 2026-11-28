@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "who-gives-orders guard hook --agent codex", "timeout": 10 } ] }
+    ]
+  }
+}

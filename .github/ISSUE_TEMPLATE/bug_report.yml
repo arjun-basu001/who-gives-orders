@@ -1,0 +1,36 @@
+name: Bug report
+description: The tool did something the docs say it shouldn't
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The most useful bug here is a **missed spelling**: a tool call or config that should have been flagged and wasn't. Remove anything private before pasting.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The command, plus the hook event JSON or config file involved.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Claude Code, Codex CLI, Gemini CLI, GitHub Copilot, Cursor, Generic profile, Not agent-specific]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and Python
+      placeholder: "who-gives-orders 0.1.0, Python 3.12"
+    validations:
+      required: true

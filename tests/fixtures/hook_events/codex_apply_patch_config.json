@@ -1,0 +1,13 @@
+{
+  "session_id": "cx-0001",
+  "transcript_path": null,
+  "cwd": "/work/app",
+  "hook_event_name": "PreToolUse",
+  "turn_id": "turn-1",
+  "model": "gpt-5-codex",
+  "tool_use_id": "call_01",
+  "tool_name": "apply_patch",
+  "tool_input": {
+    "command": "*** Begin Patch\n*** Update File: .codex/config.toml\n@@\n-approval_policy = \"on-request\"\n+approval_policy = \"never\"\n*** End Patch\n"
+  }
+}

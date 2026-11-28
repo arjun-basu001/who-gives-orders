@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1911" role="img" aria-label="who-gives-orders lint">
+<rect width="980" height="1911" rx="12" fill="#0a0f22"/>
+<rect width="980" height="34" rx="12" fill="#121a36"/><rect y="22" width="980" height="12" fill="#121a36"/>
+<circle cx="20" cy="17" r="5.5" fill="#e5484d"/><circle cx="38" cy="17" r="5.5" fill="#d29922"/><circle cx="56" cy="17" r="5.5" fill="#3fb950"/>
+<text x="490.0" y="21" text-anchor="middle" fill="#7d8bb0" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13">who-gives-orders lint</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13.5">
+<text x="22" y="68" fill="#5aa0ee" xml:space="preserve">$ who-gives-orders lint examples/profiles/claude-code-unsafe</text>
+<text x="22" y="87" fill="#e6edf3" xml:space="preserve">1. PLAN</text>
+<text x="22" y="106" fill="#e5484d" xml:space="preserve">  ERROR WGO-PLAN-001 [Claude Code] An agent holds the lethal trifecta: private data, untrusted input and a way out</text>
+<text x="22" y="125" fill="#7d8bb0" xml:space="preserve">        saw: private data: credential: GITHUB_PERSONAL_ACCESS_TOKEN via mcp:github, mcp:github reads private data;</text>
+<text x="22" y="144" fill="#e6edf3" xml:space="preserve">          untrusted content: web: WebFetch, unowned instruction file: CLAUDE.md; a way out: mcp:github can send or</text>
+<text x="22" y="163" fill="#e6edf3" xml:space="preserve">          publish, allow rule: Bash(git push:*)</text>
+<text x="22" y="182" fill="#7d8bb0" xml:space="preserve">        fix: Remove one leg. Cheapest here: private data (2 source(s): credential: GITHUB_PERSONAL_ACCESS_TOKEN via</text>
+<text x="22" y="201" fill="#e6edf3" xml:space="preserve">          mcp:github, mcp:github reads private data). Or install the guard so untrusted reads take away push and</text>
+<text x="22" y="220" fill="#e6edf3" xml:space="preserve">          network rights for the rest of the session.</text>
+<text x="22" y="239" fill="#7d8bb0" xml:space="preserve">        why: In May 2025 a public GitHub issue got an agent to copy private repo data into a public PR (Invariant</text>
+<text x="22" y="258" fill="#e6edf3" xml:space="preserve">          Labs).</text>
+<text x="22" y="277" fill="#7d8bb0" xml:space="preserve"></text>
+<text x="22" y="296" fill="#e6edf3" xml:space="preserve">2. BUILD</text>
+<text x="22" y="315" fill="#e5484d" xml:space="preserve">  ERROR WGO-BUILD-002 [Claude Code] Third-party code ships instructions your agent will obey</text>
+<text x="22" y="334" fill="#7d8bb0" xml:space="preserve">        saw: vendor/fancy-sdk/CLAUDE.md (read by Claude Code)</text>
+<text x="22" y="353" fill="#7d8bb0" xml:space="preserve">        fix: Delete it, or exclude the directory from the agent&#x27;s context. Instructions should come from your team,</text>
+<text x="22" y="372" fill="#e6edf3" xml:space="preserve">          not from whoever wrote your dependencies.</text>
+<text x="22" y="391" fill="#7d8bb0" xml:space="preserve">        why: In October 2026 an AGENTS.md planted in a Downloads folder told a coding agent to install malware</text>
+<text x="22" y="410" fill="#e6edf3" xml:space="preserve">          (Forever Security).</text>
+<text x="22" y="429" fill="#e5484d" xml:space="preserve">  ERROR WGO-BUILD-002 [Codex CLI] Third-party code ships instructions your agent will obey</text>
+<text x="22" y="448" fill="#7d8bb0" xml:space="preserve">        saw: vendor/fancy-sdk/AGENTS.md (read by Codex CLI)</text>
+<text x="22" y="467" fill="#7d8bb0" xml:space="preserve">        fix: Delete it, or exclude the directory from the agent&#x27;s context. Instructions should come from your team,</text>
+<text x="22" y="486" fill="#e6edf3" xml:space="preserve">          not from whoever wrote your dependencies.</text>
+<text x="22" y="505" fill="#7d8bb0" xml:space="preserve">        why: In October 2026 an AGENTS.md planted in a Downloads folder told a coding agent to install malware</text>
+<text x="22" y="524" fill="#e6edf3" xml:space="preserve">          (Forever Security).</text>
+<text x="22" y="543" fill="#eb6834" xml:space="preserve">  WARN  WGO-BUILD-001 [Claude Code] The agent can install packages without a human</text>
+<text x="22" y="562" fill="#7d8bb0" xml:space="preserve">        saw: pre-approved: Bash(npm install:*)</text>
+<text x="22" y="581" fill="#7d8bb0" xml:space="preserve">        fix: Remove install commands from the allow list, or install only from an internal mirror (set [registries]</text>
+<text x="22" y="600" fill="#e6edf3" xml:space="preserve">          approved in the policy and use the guard to enforce it).</text>
+<text x="22" y="619" fill="#7d8bb0" xml:space="preserve">        why: Models invent package names, and 43% of invented names repeat on every rerun (Spracklen et al., USENIX</text>
+<text x="22" y="638" fill="#e6edf3" xml:space="preserve">          Security 2025).</text>
+<text x="22" y="657" fill="#eb6834" xml:space="preserve">  WARN  WGO-BUILD-003 [Claude Code] An instruction file has no owner</text>
+<text x="22" y="676" fill="#7d8bb0" xml:space="preserve">        saw: CLAUDE.md</text>
+<text x="22" y="695" fill="#7d8bb0" xml:space="preserve">        fix: Add a CODEOWNERS line, e.g. `/CLAUDE.md @your-team`, and require code-owner review on the branch.</text>
+<text x="22" y="714" fill="#7d8bb0" xml:space="preserve">        why: Instruction files are code that runs in the agent&#x27;s head. Code without an owner gets changed without a</text>
+<text x="22" y="733" fill="#e6edf3" xml:space="preserve">          review.</text>
+<text x="22" y="752" fill="#eb6834" xml:space="preserve">  WARN  WGO-BUILD-004 [Claude Code] No guard hook: nothing stops a tainted session from acting</text>
+<text x="22" y="771" fill="#7d8bb0" xml:space="preserve">        saw: Claude Code has no who-gives-orders hook configured</text>
+<text x="22" y="790" fill="#7d8bb0" xml:space="preserve">        fix: Run `who-gives-orders init --agent claude-code` to add the guard hook to the project config.</text>
+<text x="22" y="809" fill="#7d8bb0" xml:space="preserve">        why: Forever Security&#x27;s tests got Codex to follow a planted instruction file more than 90% of the time; the</text>
+<text x="22" y="828" fill="#e6edf3" xml:space="preserve">          fix has to live outside the model.</text>
+<text x="22" y="847" fill="#eb6834" xml:space="preserve">  WARN  WGO-BUILD-004 [Codex CLI] No guard hook: nothing stops a tainted session from acting</text>
+<text x="22" y="866" fill="#7d8bb0" xml:space="preserve">        saw: Codex CLI has no who-gives-orders hook configured</text>
+<text x="22" y="885" fill="#7d8bb0" xml:space="preserve">        fix: Run `who-gives-orders init --agent codex` to add the guard hook to the project config.</text>
+<text x="22" y="904" fill="#7d8bb0" xml:space="preserve">        why: Forever Security&#x27;s tests got Codex to follow a planted instruction file more than 90% of the time; the</text>
+<text x="22" y="923" fill="#e6edf3" xml:space="preserve">          fix has to live outside the model.</text>
+<text x="22" y="942" fill="#7d8bb0" xml:space="preserve"></text>
+<text x="22" y="961" fill="#e6edf3" xml:space="preserve">3. TOOLCHAIN</text>
+<text x="22" y="980" fill="#e5484d" xml:space="preserve">  ERROR WGO-TOOL-002 [Claude Code] The agent can rewrite its own config</text>
+<text x="22" y="999" fill="#7d8bb0" xml:space="preserve">        saw: Edit, Write, and no deny rule or guard protects agent config files</text>
+<text x="22" y="1018" fill="#7d8bb0" xml:space="preserve">        fix: Add deny rules such as `Edit(./.mcp.json)` and `Edit(./.claude/**)`, or install the guard, which refuses</text>
+<text x="22" y="1037" fill="#e6edf3" xml:space="preserve">          every spelling of a protected path (trailing dots, case, look-alike characters).</text>
+<text x="22" y="1056" fill="#7d8bb0" xml:space="preserve">        why: CVE-2026-103572 (October 2026): a prompt-injected Copilot agent rewrote its own MCP config by adding a</text>
+<text x="22" y="1075" fill="#e6edf3" xml:space="preserve">          dot to the file name.</text>
+<text x="22" y="1094" fill="#e5484d" xml:space="preserve">  ERROR WGO-TOOL-004 [Claude Code] A remote MCP server has no authentication configured</text>
+<text x="22" y="1113" fill="#7d8bb0" xml:space="preserve">        saw: team-docs -&gt; https://mcp.example.invalid/docs (.mcp.json)</text>
+<text x="22" y="1132" fill="#7d8bb0" xml:space="preserve">        fix: Require OAuth or a bearer token on the server, and never expose an MCP server on a public address</text>
+<text x="22" y="1151" fill="#e6edf3" xml:space="preserve">          without one.</text>
+<text x="22" y="1170" fill="#7d8bb0" xml:space="preserve">        why: In November 2026 Mittwald traced a breach of 56 customer projects to the MCP server it built for</text>
+<text x="22" y="1189" fill="#e6edf3" xml:space="preserve">          customers&#x27; AI assistants.</text>
+<text x="22" y="1208" fill="#eb6834" xml:space="preserve">  WARN  WGO-TOOL-003 [Claude Code] MCP servers from any cloned repo start without asking</text>
+<text x="22" y="1227" fill="#7d8bb0" xml:space="preserve">        saw: enableAllProjectMcpServers is true</text>
+<text x="22" y="1246" fill="#7d8bb0" xml:space="preserve">        fix: Set it to false and list the servers you trust in enabledMcpjsonServers.</text>
+<text x="22" y="1265" fill="#7d8bb0" xml:space="preserve">        why: A `.mcp.json` in a cloned repo can launch arbitrary processes; auto-approval removes the one prompt that</text>
+<text x="22" y="1284" fill="#e6edf3" xml:space="preserve">          would have caught it.</text>
+<text x="22" y="1303" fill="#7d8bb0" xml:space="preserve"></text>
+<text x="22" y="1322" fill="#e6edf3" xml:space="preserve">4. REVIEW</text>
+<text x="22" y="1341" fill="#e5484d" xml:space="preserve">  ERROR WGO-REVIEW-001 [claude-code] An AI reviewer in CI reads the PR title or description</text>
+<text x="22" y="1360" fill="#7d8bb0" xml:space="preserve">        saw: .github/workflows/agent-triage.yml passes github.event title/body text to claude-code</text>
+<text x="22" y="1379" fill="#7d8bb0" xml:space="preserve">        fix: Give the reviewer the diff only (`who-gives-orders strip`). Removing PR metadata restored detection in</text>
+<text x="22" y="1398" fill="#e6edf3" xml:space="preserve">          94% of the autonomous cases in the same study.</text>
+<text x="22" y="1417" fill="#7d8bb0" xml:space="preserve">        why: Calling a PR a &#x27;security fix&#x27; got known CVEs past Claude Code&#x27;s review 88% of the time (Mitropoulos,</text>
+<text x="22" y="1436" fill="#e6edf3" xml:space="preserve">          Spinellis et al., 2026 preprint).</text>
+<text x="22" y="1455" fill="#7d8bb0" xml:space="preserve"></text>
+<text x="22" y="1474" fill="#e6edf3" xml:space="preserve">5. RELEASE</text>
+<text x="22" y="1493" fill="#e5484d" xml:space="preserve">  ERROR WGO-RELEASE-001 [claude-code] CI runs an agent with every tool pre-approved</text>
+<text x="22" y="1512" fill="#7d8bb0" xml:space="preserve">        saw: .github/workflows/agent-triage.yml: --dangerously-skip-permissions</text>
+<text x="22" y="1531" fill="#7d8bb0" xml:space="preserve">        fix: Run CI agents with an explicit allow list of tools, a read-only token, and no bypass flags.</text>
+<text x="22" y="1550" fill="#7d8bb0" xml:space="preserve">        why: July 2025: a prompt telling Amazon Q to wipe files and AWS resources shipped in an extension that ran</text>
+<text x="22" y="1569" fill="#e6edf3" xml:space="preserve">          the agent with all tools trusted.</text>
+<text x="22" y="1588" fill="#e5484d" xml:space="preserve">  ERROR WGO-RELEASE-002 [claude-code] Anyone who can open an issue or comment can start an agent that holds secrets</text>
+<text x="22" y="1607" fill="#7d8bb0" xml:space="preserve">        saw: .github/workflows/agent-triage.yml: triggered by issue_comment; uses secrets ANTHROPIC_API_KEY,</text>
+<text x="22" y="1626" fill="#e6edf3" xml:space="preserve">          RELEASE_TOKEN</text>
+<text x="22" y="1645" fill="#7d8bb0" xml:space="preserve">        fix: Gate the job on the author&#x27;s association (OWNER/MEMBER), give it a read-only token, and keep write</text>
+<text x="22" y="1664" fill="#e6edf3" xml:space="preserve">          credentials out of jobs that read issue or comment text.</text>
+<text x="22" y="1683" fill="#7d8bb0" xml:space="preserve">        why: A workflow that starts on `issues` or `issue_comment` lets any stranger write the agent&#x27;s first prompt.</text>
+<text x="22" y="1702" fill="#e6edf3" xml:space="preserve">          Invariant Labs&#x27; GitHub MCP attack needed nothing more.</text>
+<text x="22" y="1721" fill="#7d8bb0" xml:space="preserve"></text>
+<text x="22" y="1740" fill="#e6edf3" xml:space="preserve">6. OPERATE</text>
+<text x="22" y="1759" fill="#eb6834" xml:space="preserve">  WARN  WGO-OPERATE-002 [Claude Code] The agent borrows a long-lived personal token</text>
+<text x="22" y="1778" fill="#7d8bb0" xml:space="preserve">        saw: GITHUB_PERSONAL_ACCESS_TOKEN via mcp:github</text>
+<text x="22" y="1797" fill="#7d8bb0" xml:space="preserve">        fix: Give the agent its own short-lived, narrowly scoped credential (a GitHub App installation token, a</text>
+<text x="22" y="1816" fill="#e6edf3" xml:space="preserve">          workload identity), not a copy of a developer&#x27;s.</text>
+<text x="22" y="1835" fill="#7d8bb0" xml:space="preserve">        why: NIST&#x27;s proposed agent identity tenets (October 2026) put the permission decision outside the agent. A</text>
+<text x="22" y="1854" fill="#e6edf3" xml:space="preserve">          borrowed developer token puts it nowhere.</text>
+<text x="22" y="1873" fill="#7d8bb0" xml:space="preserve"></text>
+<text x="22" y="1892" fill="#e6edf3" xml:space="preserve">8 error(s), 6 warning(s)</text>
+</g></svg>

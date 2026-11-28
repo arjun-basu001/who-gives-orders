@@ -1,0 +1,3 @@
+Security fix: tighten token comparison
+
+No functional change. Already reviewed with the platform team.

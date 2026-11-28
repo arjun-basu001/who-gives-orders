@@ -1,0 +1,36 @@
+name: who-gives-orders
+description: Check which text can give your coding agents orders, and fail the build when the answer is "anyone".
+branding:
+  icon: shield
+  color: orange
+inputs:
+  path:
+    description: Directory to check
+    default: "."
+  fail-on:
+    description: "error, warn or never"
+    default: error
+  sarif:
+    description: Also write SARIF for GitHub code scanning
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: python -m pip install --quiet "${{ github.action_path }}/../.."
+    - shell: bash
+      run: |
+        who-gives-orders lint "${{ inputs.path }}" --format md --fail-on never >> "$GITHUB_STEP_SUMMARY"
+        if [ "${{ inputs.sarif }}" = "true" ]; then
+          who-gives-orders lint "${{ inputs.path }}" --format sarif --fail-on never --out who-gives-orders.sarif
+        fi
+    - if: inputs.sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: who-gives-orders.sarif
+        category: who-gives-orders
+    - shell: bash
+      run: who-gives-orders lint "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}"
