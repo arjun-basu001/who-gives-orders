@@ -50,7 +50,7 @@ nav:
       - In CI: 08-ci.md
   - Reference:
       - Incidents: incidents.md
-      - Honest limits: 09-limits.md
+      - Known limits: 09-limits.md
 
 markdown_extensions:
   - admonition

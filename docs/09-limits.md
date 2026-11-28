@@ -1,6 +1,6 @@
-# Honest limits
+# Known limits
 
-What this is: a small policy layer around coding agents, with checks you can read in an afternoon. What it isn't: a sandbox, a malware scanner or a replacement for Claude Security, Codex Security or your SAST.
+This is a small policy layer around coding agents, and you can read every check in an afternoon. It doesn't sandbox anything, scan for malware, or replace Claude Security, Codex Security or your SAST.
 
 ## The guard sees what the hook shows it
 
@@ -10,7 +10,7 @@ What this is: a small policy layer around coding agents, with checks you can rea
 
 ## Classification is pattern-based
 
-`classify.py` reads commands the way a careful reviewer skims them. It catches `git push` after `&&`, installs with a custom `--registry`, writes into protected files through `sed -i` or `>`. It doesn't execute or emulate code. `python -c "..."` that pushes through a library isn't a `git push` to the guard. Pipes into a shell and `eval` are treated as opaque and escalated, which catches the lazy version.
+`classify.py` reads commands the way a reviewer skims a diff. It catches `git push` after `&&`, installs with a custom `--registry`, writes into protected files through `sed -i` or `>`. It doesn't execute or emulate code. `python -c "..."` that pushes through a library isn't a `git push` to the guard. Pipes into a shell and `eval` are treated as opaque and escalated, which catches the lazy version.
 
 ## Capability inference is a guess
 
@@ -20,9 +20,9 @@ MCP servers don't declare what they can do. `adapters/common.py` infers capabili
 
 `lint` reads what's in the repo (and `~` with `--home`). It doesn't see enterprise-managed settings, environment variables set at run time or a teammate's local overrides.
 
-## Taint is coarse on purpose
+## Taint is coarse
 
-One untrusted read taints the whole session. That's stricter than it needs to be in some cases, and it means long sessions end up asking a lot. Start a fresh session for the privileged part of the work. A coarse rule you understand beats a clever one you don't.
+One untrusted read taints the whole session. That's deliberate, and sometimes stricter than it needs to be, and it means long sessions end up asking a lot. Start a fresh session for the privileged part of the work. A coarse rule you understand beats a clever one you don't.
 
 ## What this isn't for
 

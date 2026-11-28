@@ -12,7 +12,7 @@
 [![Agents: Claude Code first](https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20any-5aa0ee)](docs/07-agents.md)
 [![Status: alpha](https://img.shields.io/badge/status-alpha-d29922)](CHANGELOG.md)
 
-**[Quick start](#quick-start)** &nbsp;·&nbsp; **[See it work](#see-it-work)** &nbsp;·&nbsp; **[The guard](#the-guard)** &nbsp;·&nbsp; **[Any agent](#bring-your-own-agent)** &nbsp;·&nbsp; **[Docs](https://arjun-basu001.github.io/who-gives-orders/)** &nbsp;·&nbsp; **[Honest limits](#honest-limits)**
+**[Quick start](#quick-start)** &nbsp;·&nbsp; **[See it work](#see-it-work)** &nbsp;·&nbsp; **[The guard](#the-guard)** &nbsp;·&nbsp; **[Any agent](#bring-your-own-agent)** &nbsp;·&nbsp; **[Docs](https://arjun-basu001.github.io/who-gives-orders/)** &nbsp;·&nbsp; **[Limits](#known-limits)**
 
 </div>
 
@@ -26,15 +26,15 @@ The fix is the same as last time, and it fits on a sticky note:
 
 > **For every agent, decide which text is allowed to give it instructions. Everything else is read-only and gets no access to tools.**
 
-**`who-gives-orders` makes that rule checkable and enforceable.** It's a small, dependency-free toolkit, written for Claude Code first and built so any coding agent can plug in:
+**`who-gives-orders` turns that rule into something you can check in CI and enforce at runtime.** It has no dependencies. It was written for Claude Code first, and any other coding agent can plug in.
 
-| | | |
-|---|---|---|
-| **Scan** | Maps every file that can give each agent orders, who owns it, and what's only data. | Answers "which text can make our agent push code?" in one command. |
-| **Lint** | 15 rules across Plan, Build, Toolchain, Review, Release and Operate. | Each rule names the real incident that motivated it. |
-| **Trifecta** | Checks each agent for private data + untrusted input + a way out. | Names the cheapest leg to cut. |
-| **Guard** | A pre-tool-use hook for Claude Code and Codex. Taints a session when it reads untrusted text, then sends pushes, installs and merges to a human. | Refuses edits to the agent's own config in every spelling, including the trailing dot from CVE-2026-103572. |
-| **Strip** | Gives your AI reviewer the diff, not the PR's sales pitch. | Flags framing like *"security fix"* and *"safe to merge"*. |
+| Command | What it does |
+|---|---|
+| **`scan`** | Lists every file that can give each agent orders, who owns it, and what's only data. It answers "which text can make our agent push code?" for one repo. |
+| **`lint`** | Checks agent and CI config against 15 rules across Plan, Build, Toolchain, Review, Release and Operate. Each rule names the incident that motivated it. |
+| **`trifecta`** | Checks each agent for private data + untrusted input + a way out, and names the cheapest leg to cut. |
+| **`guard`** | A pre-tool-use hook for Claude Code and Codex. Once a session reads untrusted text, pushes, installs and merges go to a human. Edits to the agent's own config are refused in every spelling, including the trailing dot from CVE-2026-103572. |
+| **`strip`** | Hands your AI reviewer the diff without the PR's sales pitch, and flags phrases like *"security fix"* and *"safe to merge"*. |
 
 <br>
 
@@ -68,13 +68,13 @@ who-gives-orders init --agent claude-code    # install the guard (or --agent cod
 
 <img src="docs/assets/terminal-scan.svg" alt="who-gives-orders scan output on an unsafe Claude Code project" width="100%">
 
-The vendored `CLAUDE.md` is somebody else's instructions running in your agent's head. The root one is yours, but nobody has to review a change to it.
+The vendored `CLAUDE.md` was written by whoever wrote the SDK, and your agent will obey it. The root one is yours, but nobody has to review a change to it.
 
-**2. Lint.** Fifteen rules, six stages, one bug.
+**2. Lint.** Fifteen rules, grouped by the stage where the text gets in.
 
 <img src="docs/assets/terminal-lint.svg" alt="who-gives-orders lint output listing findings by SDLC stage" width="100%">
 
-Every finding says what it saw, what to change, and why, with the incident behind the rule. `--format md` for PR comments, `--format sarif` for GitHub code scanning, `report` for an HTML page.
+Each finding has three lines: what it saw, what to change, and the incident behind the rule. `--format md` for PR comments, `--format sarif` for GitHub code scanning, `report` for an HTML page.
 
 **3. Guard.** What happens at runtime.
 
@@ -108,7 +108,7 @@ Rules never read vendor files. Adapters turn each agent's config into one `Agent
 
 ## The guard
 
-Two agents, one hook, one difference that matters.
+Claude Code and Codex read the same hook reply, with one difference that matters.
 
 | | Claude Code | Codex CLI |
 |---|---|---|
@@ -143,11 +143,11 @@ An adapter is one function that returns an `AgentProfile`. The Codex one is abou
 
 ## Read the code
 
-It's meant to be read. Start here:
+The code is short and written to be read. Start with these:
 
 | File | What's in it |
 |---|---|
-| [`provenance.py`](who_gives_orders/provenance.py) | The whole idea in about a hundred lines: text with two channels, and data that can't become an order without a named person's grant |
+| [`provenance.py`](who_gives_orders/provenance.py) | The core idea in one file: text with two channels, and data that can't become an order unless a named person grants it |
 | [`paths.py`](who_gives_orders/paths.py) | Every spelling of `.mcp.json` we know about, folded into one |
 | [`guard.py`](who_gives_orders/guard.py) | The decision point: about 50 lines of logic under a long docstring |
 | [`taint.py`](who_gives_orders/taint.py) | A session ledger with no `untaint()`, on purpose |
@@ -168,11 +168,11 @@ Markdown summary on the run page, SARIF in the Security tab. To keep the PR desc
 
 <br>
 
-## Honest limits
+## Known limits
 
 - **The guard sees what the hook shows it.** Codex's hosted web search doesn't fire hooks. Anything an agent does outside its tool system is invisible.
 - **Command classification is pattern-based.** It catches `git push` hidden after `&&` and installs with a custom `--registry`. It doesn't execute code, so `python -c` that pushes through a library gets past it. Pipes into a shell and `eval` are escalated as opaque.
-- **MCP capabilities are inferred** from names and config, conservatively. A quiet server with a loud capability will be under-counted.
+- **MCP capabilities are inferred** from names and config, conservatively. A server called `notes` that can also post to Slack will be under-counted.
 - **The ledger is tamper-evident, not tamper-proof.** Whoever can rewrite the whole file can rewrite the whole chain.
 - **It doesn't find bugs in code.** Run Claude Security, Codex Security or your SAST for that. This checks who's allowed to give the agent orders.
 
@@ -182,7 +182,7 @@ All of these are on [the limits page](docs/09-limits.md), with what to do about 
 
 ## Background
 
-This repo is the companion to the article *Little Bobby Tables Got a Job in Your Pipeline*, on blending secure-by-design with AI-native development across the whole SDLC. Every rule cites its incident on [the incidents page](docs/incidents.md). Sibling project: [read-the-diff](https://github.com/arjun-basu001/read-the-diff), a review budget and merge gate for AI-written pull requests.
+This repo goes with the article *Little Bobby Tables Got a Job in Your Pipeline*, about applying secure-by-design to coding agents at every stage of the SDLC. Sources for every incident are on [the incidents page](docs/incidents.md). Sibling project: [read-the-diff](https://github.com/arjun-basu001/read-the-diff), a review budget and merge gate for AI-written pull requests.
 
 <br>
 

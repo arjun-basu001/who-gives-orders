@@ -25,7 +25,7 @@ Two kinds of "unowned" deserve different reactions. A `CLAUDE.md` your team wrot
 | Cursor | `.cursor/rules/*.mdc` | `.cursor/mcp.json` |
 | Anything else | whatever you list in `agent-profile.toml` | same file |
 
-Many agents also read each other's files (Copilot and Cursor read `AGENTS.md` and `CLAUDE.md`). The map shows each file under every agent that will read it.
+Agents also read each other's files: Copilot and Cursor both read `AGENTS.md` and `CLAUDE.md`. When an agent's config is in the repo, the map lists every file that agent will read, including files written for other agents.
 
 Directories that hold fixtures rather than live config can opt out with an empty `.who-gives-orders-ignore` file. This repo uses one for `examples/` and `tests/`.
 

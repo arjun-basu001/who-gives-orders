@@ -15,8 +15,8 @@ git add .claude/settings.json && git commit -m "Add who-gives-orders guard"
 
 `init` merges the hook into `.claude/settings.json` and leaves everything else alone. Run it twice and
 nothing changes. If you'd rather edit by hand, copy the `hooks` block from
-[`settings.hooks.json`](settings.hooks.json). The `deny` rules there are a belt to go with the guard's braces;
-the guard also catches the spellings plain rules miss (`.mcp.json.`, `.MCP.JSON`, look-alike dots).
+[`settings.hooks.json`](settings.hooks.json). The `deny` rules there are a second layer.
+The guard also catches the spellings plain rules miss (`.mcp.json.`, `.MCP.JSON`, look-alike dots).
 
 ## Check it
 

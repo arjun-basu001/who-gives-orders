@@ -19,7 +19,7 @@ make demo        # six incidents, replayed
 
 1. **Every rule starts with an incident.** The first line of a rule's docstring names what happened and when, and `docs/incidents.md` cites the source. If you can't name the incident, you probably don't need the rule.
 2. **The guard never says `allow`.** It can make a session stricter, never looser. A test enforces it.
-3. **Fail closed on our own bugs.** A broken policy file denies; unparseable hook input exits 0 with a message (we don't brick someone's agent over our parser).
+3. **Broken policy fails closed, broken input fails open.** A bad policy file denies every call. Unparseable hook input exits 0 with a message, because a bug in our parser shouldn't brick someone's agent.
 4. **Fixtures stay inert.** No working payloads, no real malware package names. Use `example.invalid` and `totally-fine-helper`.
 5. **No new dependencies.** Zero runtime dependencies is a feature.
 6. **A line in [CHANGELOG.md](CHANGELOG.md)** under *Unreleased*.

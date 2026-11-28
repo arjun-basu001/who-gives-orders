@@ -29,9 +29,9 @@ Codex CLI: LETHAL
 
 Each leg lists *why* it's present. The **cheapest cut** is the leg with the fewest reasons, because the leg you'll actually remove is the one that costs least to remove.
 
-## What it refuses to do
+## No partial credit
 
-Call a session safe because one leg is "probably fine". A leg is present or it isn't. If you disagree with a reason, change the config so the reason goes away; that's the point.
+There's no "probably fine" leg. A leg is present or it isn't. If a reason looks wrong, change the config that produces it, and run the check again.
 
 ## Static versus runtime
 

@@ -105,7 +105,7 @@ Details: [reviewer framing](incidents.md#reviewer-framing)
 ### WGO-REVIEW-002: The agent can approve or merge pull requests
 
 **Severity:** warn  
-**Why:** Maker and checker must differ. An agent approving a change it may have written is a mirror, not a review.
+**Why:** Maker and checker must differ. An agent approving a change it may have written is grading its own homework.
 
 Details: [maker checker](incidents.md#maker-checker)
 

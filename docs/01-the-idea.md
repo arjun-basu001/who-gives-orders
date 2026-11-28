@@ -18,7 +18,7 @@ Two consequences fall out of that sentence, and this repo is built around them.
 
 ## The code version of the idea
 
-`who_gives_orders/provenance.py` is the whole idea in about a hundred lines, and it's the best file to read first. A `Text` carries where it came from. A `Prompt` has two channels. Data can't be promoted to an instruction unless a named person grants it, and editing the text afterwards voids the grant.
+`who_gives_orders/provenance.py` holds the core idea, and it's the best file to read first. A `Text` carries where it came from. A `Prompt` has two channels. Data can't be promoted to an instruction unless a named person grants it, and editing the text afterwards voids the grant.
 
 ```python
 >>> from who_gives_orders.provenance import Prompt, Text
@@ -42,6 +42,6 @@ The rest of the repo applies that to the places where agents actually read text:
 | Toolchain | Plugins and MCP servers, and the agent's own config | Floating pins, self-editable config, auto-approved and unauthenticated MCP |
 | Review | The PR title and description | AI reviewers that read PR text; agents that can approve |
 | Release | Workflow triggers and flags | Trust-all flags in CI; strangers starting agents that hold secrets |
-| Operate | Pretexts, in small boring pieces | Unrestricted modes in committed config; borrowed long-lived tokens |
+| Operate | Pretexts like "this is an authorised test" | Unrestricted modes in committed config; borrowed long-lived tokens |
 
 Every rule names the incident behind it. The receipts are on [the incidents page](incidents.md).

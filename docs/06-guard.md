@@ -69,7 +69,7 @@ $ who-gives-orders guard log --session demo-operate
 
 The ledger is tamper-evident, not tamper-proof: whoever can rewrite the whole file can rewrite the whole chain. The guard protects `.who-gives-orders/` from agent writes for that reason.
 
-## Failure modes, chosen on purpose
+## When something breaks
 
 | Situation | What happens | Why |
 |---|---|---|

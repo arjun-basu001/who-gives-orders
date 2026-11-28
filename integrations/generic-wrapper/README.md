@@ -1,6 +1,6 @@
 # Any other agent
 
-Two levels of support, depending on what your agent can do.
+Three levels of support, depending on what your agent can do.
 
 **It has config files but no hooks** (Gemini CLI, Copilot and Cursor today, as far as this tool knows):
 `who-gives-orders scan` and `lint` already read their instruction files and MCP config. You get the

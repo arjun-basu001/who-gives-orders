@@ -20,7 +20,7 @@ def reviewer_reads_pr_text(ctx):
       "The agent can approve or merge pull requests",
       "https://arjun-basu001.github.io/who-gives-orders/incidents/#maker-checker")
 def agent_can_approve(ctx):
-    """Maker and checker must differ. An agent approving a change it may have written is a mirror, not a review."""
+    """Maker and checker must differ. An agent approving a change it may have written is grading its own homework."""
     for p in ctx.profiles:
         rules = [r for r in p.allow_rules if any(k in r.lower() for k in ("--approve", "pr merge", "pr review", "merge_pull"))]
         caps = [s.name for s in p.mcp_servers if "approve" in s.capabilities]

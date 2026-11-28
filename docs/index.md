@@ -7,9 +7,9 @@ hide:
 
 ![who-gives-orders: decide which text may give your coding agents orders](assets/banner.svg)
 
-SQL injection went extinct when parameterised queries split commands from data. Coding agents merged them again: your spec, a stranger's issue, a vendored `AGENTS.md` and the PR description all reach the model as one stream of tokens, and the model has a shell.
+SQL injection mostly went away once parameterised queries split commands from data. Coding agents merged them again: your spec, a stranger's issue, a vendored `AGENTS.md` and the PR description all reach the model as one stream of tokens, and the model has a shell.
 
-`who-gives-orders` is a small, dependency-free toolkit that puts the line back:
+`who-gives-orders` puts the line back. It has no dependencies and no model:
 
 | | What it does |
 |---|---|
@@ -26,4 +26,4 @@ python3 -m who_gives_orders demo
 
 [Quick start](02-quick-start.md){ .md-button .md-button--primary } [The idea](01-the-idea.md){ .md-button } [Rules](04-rules.md){ .md-button }
 
-Built as the companion to the article *Little Bobby Tables Got a Job in Your Pipeline*. Claude Code first, any agent welcome.
+Written to go with the article *Little Bobby Tables Got a Job in Your Pipeline*. Claude Code first, any agent welcome.
